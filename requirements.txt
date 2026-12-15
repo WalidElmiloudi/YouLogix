@@ -1,0 +1,44 @@
+
+# =====================================
+# FastAPI - REST API
+# =====================================
+fastapi
+uvicorn[standard]
+
+# =====================================
+# Database - PostgreSQL & ORM
+# =====================================
+sqlalchemy
+psycopg[binary]
+alembic
+
+# =====================================
+# Data validation & configuration
+# =====================================
+pydantic
+pydantic-settings
+email-validator
+
+# =====================================
+# Authentication & security
+# =====================================
+python-jose[cryptography]
+pwdlib[argon2]
+python-multipart
+
+# =====================================
+# External API communication (Chatbot)
+# =====================================
+httpx
+
+# =====================================
+# Testing
+# =====================================
+pytest
+pytest-cov
+
+# =====================================
+# Code quality
+# =====================================
+ruff
+mypy
