@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.modules.auth.router import router as auth_router
+
 from app.core.config import settings
 
 app = FastAPI(
@@ -18,3 +20,8 @@ def root():
         "status" : "running",
         "docs" : "/docs"
     }
+
+app.include_router(
+    auth_router,
+    prefix = settings.API_V1_PREFIX
+)
