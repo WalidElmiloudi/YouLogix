@@ -10,6 +10,16 @@ def get_by_id(
 ) -> Notification | None:
     return db.get(Notification, notification_id)
 
+def get_by_user_id(
+    db: Session,
+    user_id: int,
+) :
+    statement = (
+        select(Notification)
+        .where(Notification.user_id == user_id)
+    )
+    return list(db.scalars(statement).all())
+
 
 def get_all(
     db: Session,

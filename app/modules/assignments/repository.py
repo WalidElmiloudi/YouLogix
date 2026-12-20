@@ -35,11 +35,13 @@ def get_active_by_package_id(db : Session , package_id :int) :
         select(DeliveryAssignment)
         .where(
             DeliveryAssignment.package_id == package_id,
-            DeliveryAssignment.unnassignment.is_(None)
+            DeliveryAssignment.unassigned_at.is_(None)
         )
     )
 
     return db.scalar(statement)
+
+
 
 def create(db : Session , data):
     assignment = DeliveryAssignment(**data)

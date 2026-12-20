@@ -21,6 +21,7 @@ class DeliverymanUpdate(BaseModel):
     phone : str | None = Field(default = None , min_length = 8 , max_length = 20)
     address : str | None = Field(default = None , min_length = 5 , max_length = 255)
     vehicle : str | None = Field(default = None , min_length = 2 , max_length = 100)
+    assigned_area_id : int | None = Field(default = None)
 
 class DeliverymanResponse(DeliverymanBase):
     id : int
