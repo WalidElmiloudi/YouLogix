@@ -26,6 +26,7 @@ from app.modules.deliverymen.models import Deliveryman
 from app.modules.areas.models import Area
 from app.modules.packages.models import Package
 from app.modules.history.models import HistoryStatus
+from app.modules.notifications.models import Notification
 
 target_metadata = Base.metadata
 
