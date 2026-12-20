@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_active_user
+from app.shared.pagination import Limit , Skip
 
 from app.modules.notifications import service
 from app.modules.notifications.schemas import NotificationResponse
@@ -13,8 +14,8 @@ router = APIRouter(prefix="/notifications", tags=["Notifications"])
 
 @router.get("/", response_model=list[NotificationResponse])
 def get_my_notifications(
-    skip: int = 0,
-    limit: int = 100,
+    skip: Skip = 0,
+    limit: Limit = 100,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_active_user),
 ):

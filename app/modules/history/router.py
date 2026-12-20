@@ -16,7 +16,7 @@ def get_package_history(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_active_user),
 ):
-    return service.get_package_history(db, package_id)
+    return service.get_package_history(db, package_id, current_user)
 
 
 @router.get("/{history_id}", response_model=HistoryStatusResponse)
@@ -25,4 +25,4 @@ def get_history_record(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_active_user),
 ):
-    return service.get_history_by_id(db, history_id)
+    return service.get_history_by_id(db, history_id, current_user)

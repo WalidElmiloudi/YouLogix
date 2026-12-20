@@ -52,3 +52,4 @@ class Sender(Base):
     )
 
     user = relationship("User" , back_populates="sender")
+    packages = relationship("Package" , back_populates = "sender")

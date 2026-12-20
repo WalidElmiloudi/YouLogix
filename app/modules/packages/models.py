@@ -90,4 +90,7 @@ class Package(Base):
 
     sender = relationship("Sender",back_populates="packages")
     recipient = relationship("Recipient",back_populates="packages")
-    aria = relationship("Aria",back_populates="packages")
+    area = relationship("Area",back_populates="packages")
+    history_status = relationship("HistoryStatus",back_populates="package")
+    delivery_assignment = relationship("DeliveryAssignment",back_populates="package")
+    notifications = relationship("Notification",back_populates="package")

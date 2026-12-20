@@ -17,7 +17,11 @@ router = APIRouter(
     tags = ["Authentication"]
 )
 
-@router.post("/register")
+@router.post(
+    "/register",
+    response_model = UserResponse,
+    status_code = status.HTTP_201_CREATED
+)
 def register(
         data : RegisterRequest,
         db : Session = Depends(get_db)
@@ -32,7 +36,7 @@ def register(
         ) from exc
 
 
-@router.post("/login")
+@router.post("/login" , response_model = TokenResponse)
 def login(
         data: LoginRequest,
         db: Session = Depends(get_db)
@@ -42,7 +46,7 @@ def login(
 
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail=str(exc)
         ) from exc
 

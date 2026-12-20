@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import require_roles , get_current_active_user
+from app.shared.pagination import Limit , Skip
 
 from app.modules.areas import service
 from app.modules.areas.schemas import (
@@ -26,8 +27,8 @@ def create_area(
 
 @router.get("/", response_model=list[AreaResponse])
 def get_all_areas(
-    skip: int = 0,
-    limit: int = 100,
+    skip: Skip = 0,
+    limit: Limit = 100,
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):

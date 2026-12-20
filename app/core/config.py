@@ -6,6 +6,8 @@ class Settings(BaseSettings):
     DEBUG : bool
     API_V1_PREFIX : str = "/app/v1"
 
+    CORS_ORIGINS : list[str] = ["http://localhost:3000"]
+
     DATABASE_URL : str
 
     SECRET_KEY : str

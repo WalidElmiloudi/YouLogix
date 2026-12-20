@@ -60,7 +60,7 @@ def update_area(
 ):
     area = get_area_by_id(db, area_id)
 
-    update_data = data.model_dump(exclude_unset=True)
+    update_data = data.model_dump(exclude_unset=True, exclude_none=True)
 
     # Check postal code uniqueness if it is being changed.
     new_postal_code = update_data.get("postal_code")

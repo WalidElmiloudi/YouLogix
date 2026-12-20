@@ -49,7 +49,7 @@ def setup_logging():
 
         "root" : {
             "level" : settings.LOG_LEVEL,
-            "handler" : ["console","file"]
+            "handlers" : ["console","file"]
         }
     }
 

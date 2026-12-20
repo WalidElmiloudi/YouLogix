@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.modules.senders.models import Sender
 
 def get_by_id(db : Session, sender_id : int) -> Sender | None :
-    db.get(Sender,sender_id)
+    return db.get(Sender,sender_id)
 
 def get_by_user_id(db : Session , user_id : int) -> Sender | None :
     statement = select(Sender).where(Sender.user_id == user_id)
@@ -25,7 +25,7 @@ def get_all(
 def create(db : Session , data):
     sender = Sender(**data)
 
-    db.add(Sender)
+    db.add(sender)
     db.flush()
 
     return sender

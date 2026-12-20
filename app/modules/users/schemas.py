@@ -11,8 +11,9 @@ class UserCreate(UserBase):
 
 class UserUpdate(BaseModel):
     email: EmailStr | None = None
-    role: str | None = Field(default=None, min_length=3 , max_length=30)
-    is_active: bool | None = None
+
+    # role and is_active have their own endpoints, so they are rejected here.
+    model_config = ConfigDict(extra = "forbid")
 
 class UserResponse(UserBase):
     id : int

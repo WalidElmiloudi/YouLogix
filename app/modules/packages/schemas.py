@@ -13,7 +13,6 @@ class PackageBase(BaseModel):
     description: str = Field(min_length=3, max_length=1000)
     weight: Decimal = Field(gt=0,max_digits=10,decimal_places=2)
     priority: str = Field(default="normal", max_length=20)
-    sender_id: int
     recipient_id: int
     area_id: int
     destination_address: str = Field(min_length=5,max_length=255)
@@ -40,6 +39,7 @@ class PackageStatusUpdate(BaseModel):
 class PackageResponse(PackageBase):
     id: int
     tracking_number: str
+    sender_id: int
     status: str
     created_at: datetime
     updated_at: datetime

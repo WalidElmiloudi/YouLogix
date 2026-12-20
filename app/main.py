@@ -15,6 +15,7 @@ from app.modules.notifications.router import router as notifications_router
 
 from app.core.config import settings
 from app.core.logging import setup_logging
+from app.core.exception_handlers import register_exception_handlers
 
 setup_logging()
 
@@ -34,6 +35,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+register_exception_handlers(app)
 
 @app.get("/",tags=["Root"])
 def root():

@@ -52,3 +52,4 @@ class Deliveryman(Base) :
 
     user = relationship("User", back_populates = "deliveryman")
     assigned_area = relationship("Area", back_populates = "deliverymen")
+    delivery_assignment = relationship("DeliveryAssignment", back_populates = "deliveryman")

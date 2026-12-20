@@ -61,7 +61,7 @@ def require_roles(*allowed_roles : str):
     ) :
         if current_user.role not in allowed_roles :
             raise HTTPException(
-                status_code = status.HTPP_402_FORBIDDEN,
+                status_code = status.HTTP_403_FORBIDDEN,
                 detail = "You do not have the permission to preform this action"
             )
 

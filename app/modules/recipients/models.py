@@ -57,3 +57,4 @@ class Recipient(Base):
     )
 
     user = relationship("User",back_populates = "recipient")
+    packages = relationship("Package" , back_populates = "recipient")

@@ -10,7 +10,7 @@ class SenderBase(BaseModel):
     address : str = Field(min_length = 5 , max_length = 255)
 
 class SenderCreate(SenderBase):
-    user_id : int
+    pass
 
 class SenderUpdate(BaseModel):
     first_name : str | None = Field(default = None , min_length = 2 , max_length = 100)

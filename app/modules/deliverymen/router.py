@@ -4,11 +4,13 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_active_user, require_roles
+from app.shared.pagination import Limit , Skip
 
 from app.modules.deliverymen import service
 from app.modules.deliverymen.schemas import (
     DeliverymanCreate,
     DeliverymanUpdate,
+    DeliverymanAreaUpdate,
     DeliverymanResponse,
 )
 
@@ -26,8 +28,8 @@ def create_deliveryman(
 
 @router.get("/", response_model=list[DeliverymanResponse])
 def get_all_deliverymen(
-    skip: int = 0,
-    limit: int = 100,
+    skip: Skip = 0,
+    limit: Limit = 100,
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):
@@ -58,13 +60,13 @@ def update_deliveryman(
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):
-    return service.update_deliveryman(db, data ,)
+    return service.update_deliveryman(db, deliveryman_id, data)
 
 
 @router.patch("/{deliveryman_id}/area", response_model=DeliverymanResponse)
 def assign_deliveryman_to_area(
     deliveryman_id: int,
-    data : DeliverymanUpdate ,
+    data: DeliverymanAreaUpdate,
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):

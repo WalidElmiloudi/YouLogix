@@ -1,7 +1,7 @@
 from datetime import datetime , timezone
 
 from sqlalchemy import String , Boolean , DateTime
-from sqlalchemy.orm import Mapped , mapped_column
+from sqlalchemy.orm import Mapped , mapped_column , relationship
 
 from app.core.database import Base
 
@@ -40,3 +40,8 @@ class User(Base):
         default = lambda : datetime.now(timezone.utc),
         nullable = False
     )
+
+    sender = relationship("Sender" , back_populates = "user" , uselist = False)
+    recipient = relationship("Recipient" , back_populates = "user" , uselist = False)
+    deliveryman = relationship("Deliveryman" , back_populates = "user" , uselist = False)
+    notifications = relationship("Notification" , back_populates = "user" , passive_deletes = True)

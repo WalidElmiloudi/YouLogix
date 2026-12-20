@@ -1,3 +1,5 @@
+from fastapi import HTTPException , status
+
 from app.modules.users.models import User
 from app.modules.users import repository as user_repository
 
@@ -27,7 +29,17 @@ def register_user(data : RegisterRequest , db):
         role = "recipient",
     )
 
-    return user_repository.create(db,user)
+    try :
+        user = user_repository.create(db,user)
+
+        db.commit()
+        db.refresh(user)
+
+        return user
+
+    except Exception :
+        db.rollback()
+        raise
 
 def login_user(data : LoginRequest , db) :
     user = user_repository.get_by_email(db,str(data.email))
@@ -39,7 +51,10 @@ def login_user(data : LoginRequest , db) :
         raise ValueError("Invalid email or password !")
 
     if not user.is_active :
-        raise ValueError("Account is inactive !")
+        raise HTTPException(
+            status_code = status.HTTP_403_FORBIDDEN,
+            detail = "Account is inactive !"
+        )
 
     access_token = create_access_token(
         data = {

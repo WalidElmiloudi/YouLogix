@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import require_roles
+from app.shared.pagination import Limit , Skip
 
 from app.modules.recipients import service
 from app.modules.recipients.schemas import (
@@ -26,8 +27,8 @@ def create_recipient(
 
 @router.get("/", response_model=list[RecipientResponse])
 def get_all_recipients(
-    skip: int = 0,
-    limit: int = 100,
+    skip: Skip = 0,
+    limit: Limit = 100,
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):

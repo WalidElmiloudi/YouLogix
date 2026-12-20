@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import require_roles
+from app.shared.pagination import Limit , Skip
 
 from app.modules.users import service
 from app.modules.users.models import User
@@ -19,8 +20,8 @@ router = APIRouter(
     response_model = list[UserResponse]
 )
 def get_all_users(
-        skip : int = 0,
-        limit : int = 100,
+        skip : Skip = 0,
+        limit : Limit = 100,
         db : Session = Depends(get_db),
         current_user : User = Depends(require_roles("admin"))
 ) :

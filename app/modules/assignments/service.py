@@ -115,12 +115,19 @@ def get_package_assignments(db: Session, package_id: int):
     return repository.get_by_package_id(db, package_id)
 
 
-def get_deliveryman_assignments(
-    db: Session,
-    user_id: int,
-    skip: int = 0,
-    limit: int = 100
-):
+def get_deliveryman_assignments(db: Session, deliveryman_id: int):
+    deliveryman = deliveryman_repository.get_by_id(db, deliveryman_id)
+
+    if not deliveryman:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Deliveryman not found."
+        )
+
+    return repository.get_by_deliveryman_id(db, deliveryman.id)
+
+
+def get_my_assignments(db: Session, user_id: int):
     deliveryman = deliveryman_repository.get_by_user_id(db, user_id)
 
     if not deliveryman:

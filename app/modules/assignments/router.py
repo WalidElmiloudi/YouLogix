@@ -17,7 +17,7 @@ def assign_package(
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("admin", "manager")),
 ):
-    return service.assign_package(db, data)
+    return service.assign_package(db, data, current_user)
 
 
 @router.get("/me", response_model=list[AssignmentResponse])
@@ -25,7 +25,7 @@ def get_my_assignments(
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("deliveryman")),
 ):
-    return service.get_deliveryman_assignments(db, current_user.id)
+    return service.get_my_assignments(db, current_user.id)
 
 
 @router.get("/package/{package_id}", response_model=list[AssignmentResponse])
@@ -52,7 +52,7 @@ def get_assignment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_active_user),
 ):
-    return service.get_assignment_by_id(db, assignment_id)
+    return service.get_assignment_by_id(db, assignment_id, current_user)
 
 
 @router.patch("/{assignment_id}/end", response_model=AssignmentResponse)

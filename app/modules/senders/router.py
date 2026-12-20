@@ -1,8 +1,9 @@
-from fastapi import APIRouter , Depends
+from fastapi import APIRouter , Depends , status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import require_roles , get_current_active_user
+from app.shared.pagination import Limit , Skip
 
 from app.modules.senders import service
 from app.modules.senders.models import Sender
@@ -17,7 +18,8 @@ router = APIRouter(
 
 @router.post(
     "/",
-    response_model = SenderResponse
+    response_model = SenderResponse,
+    status_code = status.HTTP_201_CREATED
 )
 def create_sender_profile(
         data : SenderCreate ,
@@ -41,8 +43,8 @@ def get_sender_profile(
     response_model = list[SenderResponse]
 )
 def get_all_senders(
-        skip : int = 0 ,
-        limit : int = 100 ,
+        skip : Skip = 0 ,
+        limit : Limit = 100 ,
         db : Session = Depends(get_db),
         current_user : User = Depends(require_roles("admin"))
 ) :

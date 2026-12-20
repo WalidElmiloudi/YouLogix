@@ -101,7 +101,7 @@ def update_my_sender_profile(
             detail="Sender profile not found.",
         )
 
-    update_data = data.model_dump(exclude_unset=True)
+    update_data = data.model_dump(exclude_unset=True, exclude_none=True)
 
     try:
         sender = repository.update(

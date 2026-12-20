@@ -46,11 +46,7 @@ def update_user(
 ):
     user = get_user_by_id(db, user_id)
 
-    update_data = data.model_dump(exclude_unset=True)
-
-    update_data.pop("password_hash", None)
-    update_data.pop("role", None)
-    update_data.pop("is_active", None)
+    update_data = data.model_dump(exclude_unset=True, exclude_none=True)
 
     new_email = update_data.get("email")
 
