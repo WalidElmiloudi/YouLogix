@@ -1,15 +1,26 @@
-from sqlalchemy import select
+from datetime import datetime, timezone
+
+from sqlalchemy import select, exists
 from sqlalchemy.orm import Session
 
 from app.modules.assignments.models import DeliveryAssignment
+from app.modules.packages.models import Package
 
-def get_by_id(db : Session , assignment_id : int) -> DeliveryAssignment | None :
-    return db.get(DeliveryAssignment , assignment_id)
 
-def get_by_package_id(
-        db : Session,
-        package_id : int,
-) :
+def create(db: Session, assignment: DeliveryAssignment):
+    db.add(assignment)
+    db.flush()
+    return assignment
+
+
+def get_by_id(db: Session, assignment_id: int):
+    statement = select(DeliveryAssignment).where(
+        DeliveryAssignment.id == assignment_id
+    )
+    return db.scalar(statement)
+
+
+def get_by_package_id(db: Session, package_id: int):
     statement = (
         select(DeliveryAssignment)
         .where(DeliveryAssignment.package_id == package_id)
@@ -18,43 +29,60 @@ def get_by_package_id(
 
     return list(db.scalars(statement).all())
 
+
 def get_by_deliveryman_id(
-        db : Session,
-        deliveryman_id : int
-) :
+    db: Session,
+    deliveryman_id: int,
+    skip: int = 0,
+    limit: int = 100
+):
     statement = (
         select(DeliveryAssignment)
         .where(DeliveryAssignment.deliveryman_id == deliveryman_id)
         .order_by(DeliveryAssignment.assigned_at.desc())
+        .offset(skip)
+        .limit(limit)
     )
 
     return list(db.scalars(statement).all())
 
-def get_active_by_package_id(db : Session , package_id :int) :
-    statement = (
-        select(DeliveryAssignment)
-        .where(
-            DeliveryAssignment.package_id == package_id,
-            DeliveryAssignment.unassigned_at.is_(None)
-        )
+
+def get_active_by_package_id(db: Session, package_id: int):
+    statement = select(DeliveryAssignment).where(
+        DeliveryAssignment.package_id == package_id,
+        DeliveryAssignment.status == "active"
     )
 
     return db.scalar(statement)
 
 
+def get_active_by_deliveryman_id(db: Session, deliveryman_id: int):
+    statement = select(DeliveryAssignment).where(
+        DeliveryAssignment.deliveryman_id == deliveryman_id,
+        DeliveryAssignment.status == "active"
+    )
 
-def create(db : Session , data):
-    assignment = DeliveryAssignment(**data)
+    return list(db.scalars(statement).all())
 
-    db.add(assignment)
+
+def update(db: Session, assignment: DeliveryAssignment):
     db.flush()
-
     return assignment
 
-def update(db : Session , assignment : DeliveryAssignment , data):
-    for field , value in data.items():
-        setattr(assignment , field , value)
 
-    db.flush()
+def get_unassigned_packages(db: Session):
+    active_assignment_exists = exists().where(
+        DeliveryAssignment.package_id == Package.id,
+        DeliveryAssignment.status == "active"
+    )
 
-    return assignment
+    statement = (
+        select(Package)
+        .where(
+            ~active_assignment_exists,
+            Package.status.notin_(["delivered", "cancelled"])
+        )
+        .order_by(Package.created_at.desc())
+    )
+
+    return list(db.scalars(statement).all())

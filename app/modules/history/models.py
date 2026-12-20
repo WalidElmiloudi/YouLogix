@@ -18,7 +18,7 @@ class HistoryStatus(Base):
         nullable = False
     )
 
-    old_status : Mapped[str] = mapped_column(
+    old_status : Mapped[str | None] = mapped_column(
         String(30),
         nullable = True
     )

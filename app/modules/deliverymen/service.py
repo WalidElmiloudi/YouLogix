@@ -40,9 +40,9 @@ def create_deliveryman(
 def update_deliveryman(
         db : Session,
         data : DeliverymanUpdate,
-        current_user
+        deliveryman_id
 ) :
-    deliveryman = repository.get_by_user_id(db ,current_user.id)
+    deliveryman = repository.get_by_id(db ,deliveryman_id.id)
 
     if not deliveryman :
         raise HTTPException(
@@ -105,7 +105,7 @@ def get_deliverymen_by_area(
 
 def assign_deliveryman_to_area(
         db : Session,
-        current_user,
+        deliveryman_id,
         data : DeliverymanUpdate
 ) :
-    return update_deliveryman(db , data , current_user)
+    return update_deliveryman(db , data , deliveryman_id)
